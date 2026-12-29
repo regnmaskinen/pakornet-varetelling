@@ -1,4 +1,4 @@
-const C='pk-5f79e6f532e5',FILES=["./","app.js","icon.png","index.html","logo.webp","manifest.webmanifest","manrope-latin-ext.woff2","manrope-latin.woff2","style.css","zxing_reader.wasm"];
+const C='pk-2dc13bcdab2f',FILES=["./","app.js","icon.png","index.html","logo.webp","manifest.webmanifest","manrope-latin-ext.woff2","manrope-latin.woff2","style.css","zxing_reader.wasm"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('pk-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
